@@ -1,0 +1,282 @@
+/* AgentColumn.css */
+.agent-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.agent-column::-webkit-scrollbar {
+    width: 6px;
+}
+
+.agent-column::-webkit-scrollbar-thumb {
+    background-color: var(--border-light);
+    border-radius: 3px;
+}
+
+.agents-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.agent-card {
+    padding: var(--spacing-md);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.agent-card.processing {
+    border-color: var(--active-color);
+    box-shadow: 0 0 10px rgba(0, 230, 91, 0.05);
+    /* Example, will use active-color in React style */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.agent-title {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.agent-status {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.agent-card.processing .agent-status {
+    color: var(--active-color);
+}
+
+.icon-wrapper {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.agent-card.processing .icon-wrapper {
+    color: var(--active-color);
+    opacity: 1;
+}
+
+/* Agent Messages and Logging */
+.agent-messages {
+    margin-top: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    font-size: 0.85rem;
+}
+
+.empty-state-message {
+    color: var(--text-secondary);
+    font-style: italic;
+    opacity: 0.5;
+    font-size: 0.75rem;
+}
+
+.agent-message-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: var(--spacing-sm);
+}
+
+.agent-message-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.thought-block {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 2px solid var(--text-secondary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: var(--spacing-xs);
+}
+
+.thought-header {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.thought-content {
+    font-size: 0.8rem;
+    color: #a0aab5;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.output-content {
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.output-content p {
+    margin-bottom: var(--spacing-xs);
+}
+
+.output-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin-top: var(--spacing-md);
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--border-light);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 30%;
+    /* Mock progress */
+    background: var(--active-color);
+    border-radius: 2px;
+    animation: pulse-width 2s infinite ease-in-out alternate;
+}
+
+@keyframes pulse-width {
+    0% {
+        width: 10%;
+    }
+
+    100% {
+        width: 80%;
+    }
+}
+
+.progress-text {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+/* Live Execution Terminal */
+.live-execution {
+    flex: 1 0 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.execution-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-accent);
+    border-radius: 50%;
+    animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+}
+
+.time-metric {
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+}
+
+.terminal-view {
+    flex: 1;
+    padding: var(--spacing-md);
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+}
+
+.log-line {
+    display: flex;
+    gap: 8px;
+}
+
+.log-prompt {
+    color: var(--text-accent);
+}
+
+.info {
+    color: var(--text-secondary);
+}
+
+.success {
+    color: var(--text-accent);
+}
+
+.error {
+    color: var(--text-error);
+}
+
+.idle {
+    color: #555;
+    font-style: italic;
+}
+
+/* Markdown Table Styles */
+.agent-message-block table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--spacing-sm) 0;
+    font-size: 0.8rem;
+}
+
+.agent-message-block th,
+.agent-message-block td {
+    border: 1px solid var(--border-light);
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.agent-message-block th {
+    background-color: rgba(255, 255, 255, 0.05);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.agent-message-block tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+}

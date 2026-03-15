@@ -1,0 +1,11 @@
+langgraph
+langchain
+langchain-google-genai
+pydantic
+fastmcp
+pywin32
+mcp
+fastapi
+uvicorn
+websockets
+shapely

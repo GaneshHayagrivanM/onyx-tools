@@ -1,0 +1,139 @@
+/* Layout.css */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--bg-base);
+}
+
+.top-nav {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-xl);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--bg-panel);
+}
+
+.logo {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    color: var(--text-accent);
+    font-size: 1.2rem;
+}
+
+.logo-accent {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+.user-profile .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-color: #ffb58b;
+    /* Mockup avatar color */
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: var(--agent-width, 450px) 4px 1fr;
+    flex: 1;
+    overflow: hidden;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    padding-bottom: 80px; /* Space for the floating input bar */
+}
+
+.resize-handle {
+    width: 4px;
+    cursor: col-resize;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+    border-radius: 2px;
+    margin: 0 2px;
+}
+
+.resize-handle:hover,
+.resize-handle:active {
+    background-color: var(--text-accent);
+}
+
+/* Floating Input Bar Styles */
+.floating-input-container {
+    position: fixed;
+    bottom: var(--spacing-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    max-width: 800px;
+    z-index: 100;
+}
+
+.floating-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 24px;
+    padding: 8px 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.2s ease;
+}
+
+.floating-input-wrapper:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: 0 8px 24px rgba(0, 230, 91, 0.1);
+}
+
+.floating-command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.floating-command-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.floating-send-btn {
+    background-color: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.floating-send-btn:hover {
+    color: var(--text-accent);
+    background-color: rgba(0, 230, 91, 0.1);
+}
+
+/* Base Panel Styles for reusability */
+.panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
